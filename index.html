@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khushi Kumari — Electronics & Full-Stack Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e13;
+    --surface:#12181f;
+    --surface-2:#181f28;
+    --copper:#c9834a;
+    --copper-bright:#e6a563;
+    --cyan:#4fd1c5;
+    --text:#e9edf1;
+    --muted:#8996a3;
+    --line:#26303b;
+    --success:#7fd67f;
+    --radius:10px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  .mono{font-family:'JetBrains Mono', monospace;}
+  h1,h2,h3{font-family:'Space Grotesk', sans-serif;}
+
+  /* ambient board texture */
+  body::before{
+    content:'';
+    position:fixed;inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:48px 48px;
+    opacity:.12;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px 5vw;
+    z-index:100;
+    background:rgba(10,14,19,.75);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .logo{font-family:'JetBrains Mono',monospace;font-weight:600;letter-spacing:.5px;font-size:.95rem;}
+  .logo span{color:var(--copper-bright);}
+  .nav-links{display:flex;gap:32px;font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--muted);}
+  .nav-links a{position:relative;transition:color .25s;}
+  .nav-links a:hover{color:var(--cyan);}
+  .nav-links a::before{content:'/ ';color:var(--copper);}
+  @media(max-width:720px){.nav-links{display:none;}}
+
+  /* HERO */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    padding:120px 6vw 60px;
+    perspective:1400px;
+  }
+  .board{
+    position:relative;
+    width:min(1000px,92vw);
+    transform-style:preserve-3d;
+    transition:transform .15s ease-out;
+  }
+  .board-inner{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:22px;
+  }
+  .trace-svg{
+    position:absolute;
+    inset:-60px -40px;
+    width:calc(100% + 80px);
+    height:calc(100% + 120px);
+    pointer-events:none;
+    z-index:0;
+    transform:translateZ(-40px);
+  }
+  .trace-svg path{
+    fill:none;
+    stroke:var(--copper);
+    stroke-width:1.4;
+    opacity:.35;
+  }
+  .trace-svg .signal{
+    stroke:var(--cyan);
+    stroke-width:2;
+    stroke-dasharray:6 220;
+    opacity:.9;
+    animation:travel 5s linear infinite;
+    filter:drop-shadow(0 0 4px var(--cyan));
+  }
+  .trace-svg .signal.d2{animation-duration:6.5s;animation-delay:.8s;}
+  .trace-svg .signal.d3{animation-duration:4.2s;animation-delay:1.6s;}
+  @keyframes travel{to{stroke-dashoffset:-460;}}
+
+  .eyebrow{
+    transform:translateZ(50px);
+    font-family:'JetBrains Mono',monospace;
+    font-size:.78rem;
+    color:var(--cyan);
+    letter-spacing:2px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{
+    content:'';width:8px;height:8px;border-radius:50%;
+    background:var(--success);
+    box-shadow:0 0 8px var(--success);
+    animation:pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+  .hero h1{
+    transform:translateZ(70px);
+    font-size:clamp(2.6rem,6.5vw,5rem);
+    font-weight:700;
+    letter-spacing:-1px;
+    line-height:1.02;
+  }
+  .hero h1 .accent{color:var(--copper-bright);}
+
+  .hero-role{
+    transform:translateZ(55px);
+    font-size:clamp(1rem,2vw,1.3rem);
+    color:var(--muted);
+    max-width:640px;
+  }
+  .hero-role b{color:var(--text);font-weight:500;}
+
+  .hero-meta{
+    transform:translateZ(45px);
+    display:flex;flex-wrap:wrap;gap:10px;
+    margin-top:6px;
+  }
+  .chip{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.75rem;
+    padding:6px 12px;
+    border:1px solid var(--line);
+    border-radius:5px;
+    background:var(--surface);
+    color:var(--muted);
+  }
+  .chip.copper{border-color:rgba(201,131,74,.4);color:var(--copper-bright);}
+
+  .hero-ctas{
+    transform:translateZ(60px);
+    display:flex;gap:14px;flex-wrap:wrap;
+    margin-top:10px;
+  }
+  .btn{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.85rem;
+    padding:13px 24px;
+    border-radius:6px;
+    border:1px solid var(--copper);
+    color:var(--bg);
+    background:linear-gradient(180deg,var(--copper-bright),var(--copper));
+    font-weight:600;
+    transition:transform .2s, box-shadow .2s;
+    box-shadow:0 6px 18px rgba(201,131,74,.25);
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(201,131,74,.4);}
+  .btn.ghost{
+    background:transparent;
+    color:var(--text);
+    border:1px solid var(--line);
+    box-shadow:none;
+  }
+  .btn.ghost:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px);}
+
+  .scroll-cue{
+    position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+    font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--muted);
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    z-index:1;
+  }
+  .scroll-cue::after{
+    content:'';width:1px;height:32px;background:linear-gradient(var(--copper),transparent);
+    animation:cue 1.8s ease-in-out infinite;
+  }
+  @keyframes cue{0%{opacity:0;transform:translateY(-6px);}50%{opacity:1;}100%{opacity:0;transform:translateY(10px);}}
+
+  section{position:relative;z-index:1;padding:110px 6vw;max-width:1200px;margin:0 auto;}
+  .section-head{margin-bottom:52px;}
+  .section-tag{font-family:'JetBrains Mono',monospace;color:var(--copper-bright);font-size:.8rem;letter-spacing:2px;margin-bottom:10px;display:block;}
+  .section-head h2{font-size:clamp(1.8rem,3.5vw,2.6rem);}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:60px;align-items:start;}
+  .about-grid p{color:var(--muted);font-size:1.05rem;max-width:60ch;}
+  .about-grid p+p{margin-top:16px;}
+  .about-grid p b{color:var(--text);font-weight:500;}
+  .stat-panel{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px;
+    display:flex;flex-direction:column;gap:20px;
+  }
+  .stat{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dashed var(--line);padding-bottom:14px;}
+  .stat:last-child{border-bottom:none;padding-bottom:0;}
+  .stat .label{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted);letter-spacing:1px;}
+  .stat .val{font-family:'Space Grotesk',sans-serif;font-weight:600;color:var(--cyan);font-size:1.05rem;}
+  @media(max-width:860px){.about-grid{grid-template-columns:1fr;}}
+
+  /* SKILLS */
+  .skill-board{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:16px;
+  }
+  .skill-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px;
+    transition:transform .25s, border-color .25s, box-shadow .25s;
+    transform-style:preserve-3d;
+  }
+  .skill-card:hover{
+    transform:translateY(-6px) rotateX(4deg);
+    border-color:rgba(79,209,197,.4);
+    box-shadow:0 16px 30px -12px rgba(0,0,0,.6);
+  }
+  .skill-card .label{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--copper-bright);letter-spacing:1.5px;margin-bottom:10px;display:block;}
+  .skill-card .items{color:var(--text);font-size:.92rem;color:var(--muted);}
+  .skill-card .items b{color:var(--text);font-weight:500;}
+
+  /* PROJECTS */
+  .project-grid{display:flex;flex-direction:column;gap:26px;}
+  .proj-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:34px;
+    position:relative;
+    overflow:hidden;
+    perspective:1000px;
+  }
+  .proj-inner{transform-style:preserve-3d;transition:transform .1s ease-out;}
+  .proj-top{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    gap:20px;flex-wrap:wrap;
+    transform:translateZ(0px);
+  }
+  .proj-title{
+    font-size:1.5rem;font-weight:600;
+    transform:translateZ(30px);
+    display:inline-block;
+  }
+  .proj-title a{border-bottom:1px solid transparent;transition:border-color .2s, color .2s;}
+  .proj-title a:hover{color:var(--cyan);border-color:var(--cyan);}
+  .proj-dates{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--muted);white-space:nowrap;transform:translateZ(30px);}
+  .proj-role{color:var(--copper-bright);font-family:'JetBrains Mono',monospace;font-size:.78rem;margin-top:6px;transform:translateZ(20px);display:block;}
+  .proj-stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;transform:translateZ(45px);}
+  .proj-list{margin-top:18px;transform:translateZ(15px);color:var(--muted);}
+  .proj-list li{list-style:none;position:relative;padding-left:20px;margin-bottom:10px;font-size:.96rem;}
+  .proj-list li::before{content:'▸';position:absolute;left:0;color:var(--cyan);}
+
+  /* TIMELINE */
+  .timeline{position:relative;padding-left:36px;}
+  .timeline::before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--copper),var(--cyan));opacity:.5;}
+  .t-item{position:relative;padding-bottom:40px;}
+  .t-item:last-child{padding-bottom:0;}
+  .t-item::before{
+    content:'';position:absolute;left:-36px;top:4px;width:14px;height:14px;border-radius:50%;
+    background:var(--bg);border:2px solid var(--cyan);
+    box-shadow:0 0 0 4px var(--bg);
+  }
+  .t-item .t-when{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--muted);}
+  .t-item h3{font-size:1.15rem;margin:6px 0 8px;}
+  .t-item p{color:var(--muted);font-size:.95rem;max-width:65ch;}
+  .t-item .t-sub{color:var(--copper-bright);font-family:'JetBrains Mono',monospace;font-size:.8rem;}
+
+  /* CONTACT / FOOTER */
+  footer{
+    padding:100px 6vw 60px;
+    text-align:center;
+    border-top:1px solid var(--line);
+    position:relative;z-index:1;
+  }
+  footer h2{font-size:clamp(1.8rem,4vw,3rem);margin-bottom:16px;}
+  footer p{color:var(--muted);margin-bottom:34px;}
+  .contact-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .foot-note{margin-top:60px;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted);opacity:.6;}
+
+  ::selection{background:var(--copper);color:var(--bg);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">KK<span>_</span>khushi.dev</div>
+  <div class="nav-links">
+    <a href="#about">about</a>
+    <a href="#skills">stack</a>
+    <a href="#projects">projects</a>
+    <a href="#timeline">timeline</a>
+    <a href="#contact">contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="board" id="board">
+    <svg class="trace-svg" viewBox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 0 90 H 260 L 300 130 V 260" />
+      <path class="signal" d="M 0 90 H 260 L 300 130 V 260" />
+      <path d="M 1000 60 H 760 L 720 100 V 400 L 680 440 H 500" />
+      <path class="signal d2" d="M 1000 60 H 760 L 720 100 V 400 L 680 440 H 500" />
+      <path d="M 40 700 V 480 L 90 430 H 400" />
+      <path class="signal d3" d="M 40 700 V 480 L 90 430 H 400" />
+      <path d="M 950 700 V 560 L 900 520 H 620" />
+      <path d="M 0 350 H 120" />
+      <path d="M 940 260 H 1000" />
+    </svg>
+    <div class="board-inner">
+      <span class="eyebrow">SYSTEM ONLINE — HALDIA, WEST BENGAL</span>
+      <h1>Khushi Kumari<br>builds <span class="accent">circuits</span><br>in silicon &amp; code.</h1>
+      <p class="hero-role">Final-year <b>Electronics &amp; Communication Engineering</b> student and full-stack developer, shipping RESTful backends, React frontends, and payment-integrated systems across hackathon and solo builds.</p>
+      <div class="hero-meta">
+        <span class="chip copper">B.Tech ECE · 2027</span>
+        <span class="chip">CGPA 8.15/10</span>
+        <span class="chip">GfG Campus Mantri</span>
+      </div>
+      <div class="hero-ctas">
+        <a class="btn" href="#projects">View Projects →</a>
+        <a class="btn ghost" href="https://github.com/khushi10022" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="https://linkedin.com/in/khushi-kumari" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue">SCROLL</div>
+</section>
+
+<section id="about">
+  <div class="section-head">
+    <span class="section-tag">// 01 — ABOUT</span>
+    <h2>From signal theory to shipped software.</h2>
+  </div>
+  <div class="about-grid">
+    <div>
+      <p>I'm a final-year <b>Electronics and Communication Engineering</b> student with hands-on, full-stack development experience across <b>Java, Python, and JavaScript</b>. I design and build RESTful backends, integrate transactional features like payment gateways, and work comfortably across the stack — from React frontends to Flask/FastAPI backends and SQL-backed data layers.</p>
+      <p>My engineering background shows up in how I build: a strong foundation in data structures, careful debugging, and clean, testable code, sharpened through iterative, team-based project cycles and hackathons.</p>
+    </div>
+    <div class="stat-panel">
+      <div class="stat"><span class="label">DEGREE</span><span class="val">B.Tech ECE</span></div>
+      <div class="stat"><span class="label">INSTITUTE</span><span class="val">HIT, Haldia</span></div>
+      <div class="stat"><span class="label">BATCH</span><span class="val">2023 – 2027</span></div>
+      <div class="stat"><span class="label">CGPA</span><span class="val">8.15 / 10</span></div>
+      <div class="stat"><span class="label">ROLE</span><span class="val">Campus Mantri, GfG</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-head">
+    <span class="section-tag">// 02 — TECH STACK</span>
+    <h2>Components on the board.</h2>
+  </div>
+  <div class="skill-board">
+    <div class="skill-card">
+      <span class="label">LANGUAGES</span>
+      <div class="items"><b>Java, Python, C, JavaScript (ES6), SQL</b></div>
+    </div>
+    <div class="skill-card">
+      <span class="label">BACKEND &amp; APIS</span>
+      <div class="items">REST/RESTful API design &amp; integration, <b>FastAPI</b>, <b>Flask</b>, HTTP, JSON, AJAX</div>
+    </div>
+    <div class="skill-card">
+      <span class="label">FRONTEND</span>
+      <div class="items"><b>React</b>, Vite, HTML5, CSS3, Tailwind CSS, component-based UI design</div>
+    </div>
+    <div class="skill-card">
+      <span class="label">DATA &amp; DATABASES</span>
+      <div class="items">SQL databases, data structures &amp; algorithms, object-oriented programming</div>
+    </div>
+    <div class="skill-card">
+      <span class="label">TOOLS &amp; PRACTICES</span>
+      <div class="items">Git, GitHub, VS Code, Postman, <b>Docker</b>, unit &amp; integration testing, debugging</div>
+    </div>
+    <div class="skill-card">
+      <span class="label">TEAM &amp; PROCESS</span>
+      <div class="items">Collaborative team-based development, hackathons, iterative feature delivery</div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-head">
+    <span class="section-tag">// 03 — PROJECTS</span>
+    <h2>Shipped and in progress.</h2>
+  </div>
+  <div class="project-grid">
+
+    <div class="proj-card"><div class="proj-inner">
+      <div class="proj-top">
+        <div>
+          <span class="proj-title"><a href="https://github.com/khushi10022" target="_blank" rel="noopener">VanAdhikar — WebGIS Platform for Forest Rights Management</a></span>
+          <span class="proj-role">Team Project — Full-Stack Development, REST APIs, Interactive Mapping</span>
+        </div>
+        <span class="proj-dates">SEP 2025 – DEC 2025</span>
+      </div>
+      <div class="proj-stack">
+        <span class="chip">Interactive Mapping</span><span class="chip">REST APIs</span><span class="chip">Real-Time Data</span>
+      </div>
+      <ul class="proj-list">
+        <li>Collaborated with a multi-member team to scope features, design system architecture, and deliver a full-stack application on a fixed timeline.</li>
+        <li>Built analytics dashboards and real-time data management features for a multi-user environment, with interactive maps digitizing Forest Rights Act (FRA) claims.</li>
+        <li>Coordinated across frontend and backend workstreams, resolving integration issues as a team.</li>
+      </ul>
+    </div></div>
+
+    <div class="proj-card"><div class="proj-inner">
+      <div class="proj-top">
+        <div>
+          <span class="proj-title"><a href="https://github.com/khushi10022" target="_blank" rel="noopener">GitHub Profile Analyzer — AI-Based Analyzer</a></span>
+          <span class="proj-role">Python, FastAPI, React (Vite), GitHub REST API</span>
+        </div>
+        <span class="proj-dates">MAR 2026 – PRESENT</span>
+      </div>
+      <div class="proj-stack">
+        <span class="chip copper">FastAPI</span><span class="chip">React / Vite</span><span class="chip">Payment Gateway</span><span class="chip">JSON</span>
+      </div>
+      <ul class="proj-list">
+        <li>Designed a scalable FastAPI backend exposing RESTful endpoints for real-time data processing and structured JSON responses.</li>
+        <li>Integrated a payment gateway to support premium features, handling transactional data flow between frontend, backend, and third-party APIs.</li>
+        <li>Owned feature development end to end — from API design through UI implementation — handling pagination and rate limiting at scale.</li>
+      </ul>
+    </div></div>
+
+    <div class="proj-card"><div class="proj-inner">
+      <div class="proj-top">
+        <div>
+          <span class="proj-title"><a href="https://github.com/khushi10022" target="_blank" rel="noopener">AuditDoc — AI-Powered Document Audit System</a></span>
+          <span class="proj-role">React (Vite), Flask, REST APIs, Tailwind CSS</span>
+        </div>
+        <span class="proj-dates">JAN 2026 – PRESENT</span>
+      </div>
+      <div class="proj-stack">
+        <span class="chip">Flask</span><span class="chip">React / Vite</span><span class="chip">Tailwind CSS</span>
+      </div>
+      <ul class="proj-list">
+        <li>Engineered a full-stack document automation system with a React frontend and Flask REST backend, validating data consistency across structured JSON/TXT outputs.</li>
+        <li>Designed a maintainable, modular UI architecture, reducing manual auditing effort through an automated, repeatable workflow.</li>
+      </ul>
+    </div></div>
+
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="section-head">
+    <span class="section-tag">// 04 — EDUCATION &amp; LEADERSHIP</span>
+    <h2>Signal path.</h2>
+  </div>
+  <div class="timeline">
+    <div class="t-item">
+      <span class="t-when">JUN 2026 – PRESENT</span>
+      <h3>Campus Mantri (Official Campus Ambassador)</h3>
+      <span class="t-sub">GeeksforGeeks</span>
+      <p style="margin-top:8px;">Official GeeksforGeeks representative for Haldia Institute of Technology, coordinating campus-level technical events and community engagement.</p>
+    </div>
+    <div class="t-item">
+      <span class="t-when">2023 – 2027</span>
+      <h3>B.Tech in Electronics and Communication Engineering</h3>
+      <span class="t-sub">Haldia Institute of Technology, Haldia, India</span>
+      <p style="margin-top:8px;">CGPA: 8.15 / 10</p>
+    </div>
+    <div class="t-item">
+      <span class="t-when">CERTIFICATIONS</span>
+      <h3>Convolve 4.0 &amp; Prompt Engineering</h3>
+      <p>Convolve 4.0 — Pan-IIT AI/ML Hackathon (Preliminary Round). Prompt Engineering — One Million Prompters, Dubai Future Foundation.</p>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <span class="section-tag">// 05 — CONTACT</span>
+  <h2>Let's build something.</h2>
+  <p>Open to full-stack and software engineering roles &amp; internships.</p>
+  <div class="contact-links">
+    <a class="btn" href="mailto:123kkhushi@gmail.com">Email Me</a>
+    <a class="btn ghost" href="tel:+918102920115">+91 8102920115</a>
+    <a class="btn ghost" href="https://linkedin.com/in/khushi-kumari" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn ghost" href="https://github.com/khushi10022" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  <div class="foot-note">HALDIA, WEST BENGAL, INDIA · BUILT WITH REACT-GRADE CARE</div>
+</footer>
+
+<script>
+  // 3D hero board tilt following the cursor
+  const board = document.getElementById('board');
+  const hero = document.querySelector('.hero');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTouch = window.matchMedia('(pointer: coarse)').matches;
+
+  if (!reduceMotion && !isTouch && board) {
+    hero.addEventListener('mousemove', (e) => {
+      const rect = hero.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      board.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
+    });
+    hero.addEventListener('mouseleave', () => {
+      board.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    });
+  }
+
+  // per-card tilt for project cards
+  if (!reduceMotion && !isTouch) {
+    document.querySelectorAll('.proj-card').forEach(card => {
+      const inner = card.querySelector('.proj-inner');
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        inner.style.transform = `rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        inner.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      });
+    });
+  }
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.skill-card, .proj-card, .t-item, .about-grid, .stat-panel');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = entry.target.style.transform.includes('translateY') ? entry.target.style.transform : 'translateY(0)';
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  revealEls.forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity .7s ease, transform .7s ease';
+    io.observe(el);
+  });
+</script>
+
+</body>
+</html>

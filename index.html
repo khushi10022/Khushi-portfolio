@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Khushi Kumari — Electronics & Full-Stack Engineer</title>
+<meta name="description" content="Khushi Kumari — final-year ECE student and full-stack developer building REST APIs, React apps and AI agents with FastAPI, Flask, Node.js and the Claude API.">
+<meta name="theme-color" content="#0a0e13">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Khushi Kumari — Electronics & Full-Stack Engineer">
+<meta property="og:description" content="Full-stack developer: REST APIs, React, FastAPI, Flask and AI agents with tool calling. Open to software engineering roles and internships.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -48,6 +53,11 @@
   }
 
   a{color:inherit;text-decoration:none;}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px;}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--copper-bright);color:var(--bg);padding:10px 16px;z-index:200;font-family:'JetBrains Mono',monospace;font-size:.8rem;}
+  .skip:focus{left:10px;top:10px;}
+  .repo-link{color:var(--cyan);border-bottom:1px solid transparent;transition:border-color .2s;}
+  .repo-link:hover{border-color:var(--cyan);}
 
   /* NAV */
   nav{
@@ -306,7 +316,7 @@
   footer h2{font-size:clamp(1.8rem,4vw,3rem);margin-bottom:16px;}
   footer p{color:var(--muted);margin-bottom:34px;}
   .contact-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
-  .foot-note{margin-top:60px;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted);opacity:.6;}
+  .foot-note{margin-top:60px;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted);}
 
   ::selection{background:var(--copper);color:var(--bg);}
 
@@ -317,7 +327,9 @@
 </head>
 <body>
 
-<nav>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav aria-label="Main">
   <div class="logo">KK<span>_</span>khushi.dev</div>
   <div class="nav-links">
     <a href="#about">about</a>
@@ -328,9 +340,11 @@
   </div>
 </nav>
 
+<main id="main">
+
 <section class="hero">
   <div class="board" id="board">
-    <svg class="trace-svg" viewBox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg">
+    <svg class="trace-svg" aria-hidden="true" viewBox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg">
       <path d="M 0 90 H 260 L 300 130 V 260" />
       <path class="signal" d="M 0 90 H 260 L 300 130 V 260" />
       <path d="M 1000 60 H 760 L 720 100 V 400 L 680 440 H 500" />
@@ -344,7 +358,7 @@
     <div class="board-inner">
       <span class="eyebrow">SYSTEM ONLINE — HALDIA, WEST BENGAL</span>
       <h1>Khushi Kumari<br>builds <span class="accent">circuits</span><br>in silicon &amp; code.</h1>
-      <p class="hero-role">Final-year <b>Electronics &amp; Communication Engineering</b> student and full-stack developer, shipping RESTful backends, React frontends, and payment-integrated systems across hackathon and solo builds.</p>
+      <p class="hero-role">Final-year <b>Electronics &amp; Communication Engineering</b> student and full-stack developer, shipping RESTful backends, React frontends, payment-integrated systems, and AI agents across hackathon and solo builds.</p>
       <div class="hero-meta">
         <span class="chip copper">B.Tech ECE · 2027</span>
         <span class="chip">CGPA 8.15/10</span>
@@ -353,11 +367,11 @@
       <div class="hero-ctas">
         <a class="btn" href="#projects">View Projects →</a>
         <a class="btn ghost" href="https://github.com/khushi10022" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn ghost" href="https://linkedin.com/in/khushi-kumari" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/khushi-kumari-158838362/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
   </div>
-  <div class="scroll-cue">SCROLL</div>
+  <div class="scroll-cue" aria-hidden="true">SCROLL</div>
 </section>
 
 <section id="about">
@@ -367,7 +381,7 @@
   </div>
   <div class="about-grid">
     <div>
-      <p>I'm a final-year <b>Electronics and Communication Engineering</b> student with hands-on, full-stack development experience across <b>Java, Python, and JavaScript</b>. I design and build RESTful backends, integrate transactional features like payment gateways, and work comfortably across the stack — from React frontends to Flask/FastAPI backends and SQL-backed data layers.</p>
+      <p>I'm a final-year <b>Electronics and Communication Engineering</b> student with hands-on, full-stack development experience across <b>Java, Python, and JavaScript</b>. I design and build RESTful backends, integrate transactional features like payment gateways, and work comfortably across the stack — from React frontends to Flask/FastAPI backends and SQL-backed data layers. I also build AI agents that use LLM tool calling with policy checks, and I apply security basics such as rate limiting and input validation.</p>
       <p>My engineering background shows up in how I build: a strong foundation in data structures, careful debugging, and clean, testable code, sharpened through iterative, team-based project cycles and hackathons.</p>
     </div>
     <div class="stat-panel">
@@ -388,11 +402,11 @@
   <div class="skill-board">
     <div class="skill-card">
       <span class="label">LANGUAGES</span>
-      <div class="items"><b>Java, Python, C, JavaScript (ES6), SQL</b></div>
+      <div class="items"><b>Java, Python, C, JavaScript (ES6), TypeScript, SQL</b></div>
     </div>
     <div class="skill-card">
       <span class="label">BACKEND &amp; APIS</span>
-      <div class="items">REST/RESTful API design &amp; integration, <b>FastAPI</b>, <b>Flask</b>, HTTP, JSON, AJAX</div>
+      <div class="items">REST/RESTful API design &amp; integration, <b>FastAPI</b>, <b>Flask</b>, Node.js (Fastify), HTTP, JSON, AJAX</div>
     </div>
     <div class="skill-card">
       <span class="label">FRONTEND</span>
@@ -400,11 +414,19 @@
     </div>
     <div class="skill-card">
       <span class="label">DATA &amp; DATABASES</span>
-      <div class="items">SQL databases, data structures &amp; algorithms, object-oriented programming</div>
+      <div class="items">SQL databases (PostgreSQL), data structures &amp; algorithms, object-oriented programming</div>
     </div>
     <div class="skill-card">
       <span class="label">TOOLS &amp; PRACTICES</span>
-      <div class="items">Git, GitHub, VS Code, Postman, <b>Docker</b>, unit &amp; integration testing, debugging</div>
+      <div class="items">Git, GitHub, VS Code, Postman, <b>Docker</b>, unit &amp; integration testing, debugging, Google Cloud, Oracle Cloud Infrastructure</div>
+    </div>
+    <div class="skill-card">
+      <span class="label">AI &amp; LLM</span>
+      <div class="items"><b>LLM APIs &amp; tool calling</b>, AI agents, prompt engineering</div>
+    </div>
+    <div class="skill-card">
+      <span class="label">SECURITY &amp; RELIABILITY</span>
+      <div class="items">Authentication, input validation, <b>rate limiting</b>, secure secrets handling, error handling</div>
     </div>
     <div class="skill-card">
       <span class="label">TEAM &amp; PROCESS</span>
@@ -419,14 +441,67 @@
     <h2>Shipped and in progress.</h2>
   </div>
   <div class="project-grid">
+    <div class="proj-card"><div class="proj-inner">
+      <div class="proj-top">
+        <div>
+          <span class="proj-title"><a href="https://github.com/khushi10022/RazorBuy" target="_blank" rel="noopener">RazorBuy — AI Merchant Growth &amp; Agentic Commerce Platform</a></span>
+          <span class="proj-role">Node.js, TypeScript, Fastify, PostgreSQL, Prisma, Next.js, Claude API, Razorpay Test Mode</span>
+        </div>
+        <span class="proj-dates">2026 – PRESENT · <a class="repo-link" href="https://github.com/khushi10022/RazorBuy" target="_blank" rel="noopener">GITHUB ↗</a></span>
+      </div>
+      <div class="proj-stack">
+        <span class="chip copper">AI Agent</span><span class="chip">Tool Calling</span><span class="chip">PostgreSQL</span><span class="chip">Razorpay</span>
+      </div>
+      <ul class="proj-list">
+        <li>Built a tool-calling AI shopping agent on the Claude API with 8 agent tools, cart and session models, and a chat API endpoint.</li>
+        <li>Designed PostgreSQL product and inventory models with 5 catalog tools and 160 seeded products, covered by automated tests.</li>
+        <li>Designing a policy-gated checkout loop with Razorpay Test Mode so agent-initiated payments pass rule checks before completion.</li>
+      </ul>
+    </div></div>
 
     <div class="proj-card"><div class="proj-inner">
       <div class="proj-top">
         <div>
-          <span class="proj-title"><a href="https://github.com/khushi10022" target="_blank" rel="noopener">VanAdhikar — WebGIS Platform for Forest Rights Management</a></span>
+          <span class="proj-title"><a href="https://github.com/khushi10022/GitHub-profile-Analyzer" target="_blank" rel="noopener">GitHub Profile Analyzer — AI-Based Analyzer</a></span>
+          <span class="proj-role">Python, FastAPI, React (Vite), GitHub REST API</span>
+        </div>
+        <span class="proj-dates">MAR 2026 – PRESENT · <a class="repo-link" href="https://github.com/khushi10022/GitHub-profile-Analyzer" target="_blank" rel="noopener">GITHUB ↗</a></span>
+      </div>
+      <div class="proj-stack">
+        <span class="chip copper">FastAPI</span><span class="chip">React / Vite</span><span class="chip">Payment Gateway</span><span class="chip">JSON</span>
+      </div>
+      <ul class="proj-list">
+        <li>Built a FastAPI backend exposing RESTful endpoints for real-time data processing and structured JSON responses.</li>
+        <li>Integrated a payment gateway to support premium features, handling transactional data flow between frontend, backend, and third-party APIs.</li>
+        <li>Owned feature development end to end — from API design through UI implementation — handling pagination and rate-limit handling for GitHub API requests.</li>
+        <li>Hardened the API against a security vulnerability checklist by adding rate limiting and disabling schema exposure.</li>
+      </ul>
+    </div></div>
+
+    <div class="proj-card"><div class="proj-inner">
+      <div class="proj-top">
+        <div>
+          <span class="proj-title"><a href="https://github.com/khushi10022/AuditDoc-new-" target="_blank" rel="noopener">AuditDoc — AI-Powered Document Audit System</a></span>
+          <span class="proj-role">React (Vite), Flask, REST APIs, Tailwind CSS</span>
+        </div>
+        <span class="proj-dates">JAN 2026 – PRESENT · <a class="repo-link" href="https://github.com/khushi10022/AuditDoc-new-" target="_blank" rel="noopener">GITHUB ↗</a></span>
+      </div>
+      <div class="proj-stack">
+        <span class="chip">Flask</span><span class="chip">React / Vite</span><span class="chip">Tailwind CSS</span>
+      </div>
+      <ul class="proj-list">
+        <li>Engineered a full-stack document automation system with a React frontend and Flask REST backend, validating data consistency across structured JSON/TXT outputs.</li>
+        <li>Designed a maintainable, modular UI architecture, reducing manual auditing effort through an automated, repeatable workflow.</li>
+      </ul>
+    </div></div>
+
+    <div class="proj-card"><div class="proj-inner">
+      <div class="proj-top">
+        <div>
+          <span class="proj-title"><a href="https://github.com/khushi10022/VanAdhikar" target="_blank" rel="noopener">VanAdhikar — WebGIS Platform for Forest Rights Management</a></span>
           <span class="proj-role">Team Project — Full-Stack Development, REST APIs, Interactive Mapping</span>
         </div>
-        <span class="proj-dates">SEP 2025 – DEC 2025</span>
+        <span class="proj-dates">SEP 2025 – DEC 2025 · <a class="repo-link" href="https://github.com/khushi10022/VanAdhikar" target="_blank" rel="noopener">GITHUB ↗</a></span>
       </div>
       <div class="proj-stack">
         <span class="chip">Interactive Mapping</span><span class="chip">REST APIs</span><span class="chip">Real-Time Data</span>
@@ -435,41 +510,6 @@
         <li>Collaborated with a multi-member team to scope features, design system architecture, and deliver a full-stack application on a fixed timeline.</li>
         <li>Built analytics dashboards and real-time data management features for a multi-user environment, with interactive maps digitizing Forest Rights Act (FRA) claims.</li>
         <li>Coordinated across frontend and backend workstreams, resolving integration issues as a team.</li>
-      </ul>
-    </div></div>
-
-    <div class="proj-card"><div class="proj-inner">
-      <div class="proj-top">
-        <div>
-          <span class="proj-title"><a href="https://github.com/khushi10022" target="_blank" rel="noopener">GitHub Profile Analyzer — AI-Based Analyzer</a></span>
-          <span class="proj-role">Python, FastAPI, React (Vite), GitHub REST API</span>
-        </div>
-        <span class="proj-dates">MAR 2026 – PRESENT</span>
-      </div>
-      <div class="proj-stack">
-        <span class="chip copper">FastAPI</span><span class="chip">React / Vite</span><span class="chip">Payment Gateway</span><span class="chip">JSON</span>
-      </div>
-      <ul class="proj-list">
-        <li>Designed a scalable FastAPI backend exposing RESTful endpoints for real-time data processing and structured JSON responses.</li>
-        <li>Integrated a payment gateway to support premium features, handling transactional data flow between frontend, backend, and third-party APIs.</li>
-        <li>Owned feature development end to end — from API design through UI implementation — handling pagination and rate limiting at scale.</li>
-      </ul>
-    </div></div>
-
-    <div class="proj-card"><div class="proj-inner">
-      <div class="proj-top">
-        <div>
-          <span class="proj-title"><a href="https://github.com/khushi10022" target="_blank" rel="noopener">AuditDoc — AI-Powered Document Audit System</a></span>
-          <span class="proj-role">React (Vite), Flask, REST APIs, Tailwind CSS</span>
-        </div>
-        <span class="proj-dates">JAN 2026 – PRESENT</span>
-      </div>
-      <div class="proj-stack">
-        <span class="chip">Flask</span><span class="chip">React / Vite</span><span class="chip">Tailwind CSS</span>
-      </div>
-      <ul class="proj-list">
-        <li>Engineered a full-stack document automation system with a React frontend and Flask REST backend, validating data consistency across structured JSON/TXT outputs.</li>
-        <li>Designed a maintainable, modular UI architecture, reducing manual auditing effort through an automated, repeatable workflow.</li>
       </ul>
     </div></div>
 
@@ -489,6 +529,12 @@
       <p style="margin-top:8px;">Official GeeksforGeeks representative for Haldia Institute of Technology, coordinating campus-level technical events and community engagement.</p>
     </div>
     <div class="t-item">
+      <span class="t-when">LEADERSHIP</span>
+      <h3>Event &amp; Management Head</h3>
+      <span class="t-sub">E-Cell, HIT</span>
+      <p style="margin-top:8px;">Led event planning and management, including a hackathon that secured a Top 5 position among 20 finalists.</p>
+    </div>
+    <div class="t-item">
       <span class="t-when">2023 – 2027</span>
       <h3>B.Tech in Electronics and Communication Engineering</h3>
       <span class="t-sub">Haldia Institute of Technology, Haldia, India</span>
@@ -496,11 +542,13 @@
     </div>
     <div class="t-item">
       <span class="t-when">CERTIFICATIONS</span>
-      <h3>Convolve 4.0 &amp; Prompt Engineering</h3>
-      <p>Convolve 4.0 — Pan-IIT AI/ML Hackathon (Preliminary Round). Prompt Engineering — One Million Prompters, Dubai Future Foundation.</p>
+      <h3>AI &amp; Cloud Certifications</h3>
+      <p>Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate. Convolve 4.0 — Pan-IIT AI/ML Hackathon (Preliminary Round). Prompt Engineering — One Million Prompters, Dubai Future Foundation.</p>
     </div>
   </div>
 </section>
+
+</main>
 
 <footer id="contact">
   <span class="section-tag">// 05 — CONTACT</span>
@@ -509,10 +557,10 @@
   <div class="contact-links">
     <a class="btn" href="mailto:123kkhushi@gmail.com">Email Me</a>
     <a class="btn ghost" href="tel:+918102920115">+91 8102920115</a>
-    <a class="btn ghost" href="https://linkedin.com/in/khushi-kumari" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/khushi-kumari-158838362/" target="_blank" rel="noopener">LinkedIn</a>
     <a class="btn ghost" href="https://github.com/khushi10022" target="_blank" rel="noopener">GitHub</a>
   </div>
-  <div class="foot-note">HALDIA, WEST BENGAL, INDIA · BUILT WITH REACT-GRADE CARE</div>
+  <div class="foot-note">HALDIA, WEST BENGAL, INDIA · BUILT WITH HTML, CSS &amp; JAVASCRIPT</div>
 </footer>
 
 <script>
